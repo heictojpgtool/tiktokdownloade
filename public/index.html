@@ -1,0 +1,673 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>TikTok Downloader - Download TikTok Videos Without Watermark Online</title>
+    <meta name="description" content="Free TikTok downloader for saving public TikTok videos in MP4, HD and MP3 formats. Paste a TikTok link and download without installing an app.">
+    <meta name="robots" content="index,follow">
+    <link rel="canonical" href="https://tiktokdownloader.com.in/">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' x2='1' y1='0' y2='1'%3E%3Cstop stop-color='%2312d7d0'/%3E%3Cstop offset='1' stop-color='%23ff2d55'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Cpath d='M38 14v24.5a10.5 10.5 0 1 1-10.5-10.5' fill='none' stroke='white' stroke-width='7' stroke-linecap='round'/%3E%3Cpath d='M38 14c3 7 7.5 11 13 12' fill='none' stroke='white' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E">
+    <style>
+        :root {
+            --ink: #14151f;
+            --muted: #62687a;
+            --line: #dde2ef;
+            --soft: #f5f7fb;
+            --panel: #ffffff;
+            --brand: #ff2d55;
+            --cyan: #12d7d0;
+            --green: #18a058;
+            --blue: #2563eb;
+            --shadow: 0 18px 50px rgba(22, 30, 55, .12);
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+            color: var(--ink);
+            background: #fff;
+        }
+        a { color: inherit; }
+        .topbar {
+            border-bottom: 1px solid var(--line);
+            background: rgba(255,255,255,.94);
+            position: sticky;
+            top: 0;
+            z-index: 20;
+        }
+        .nav {
+            width: min(1120px, calc(100% - 32px));
+            margin: 0 auto;
+            min-height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+        .logo {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 20px;
+            font-weight: 900;
+            text-decoration: none;
+        }
+        .mark {
+            width: 34px;
+            height: 34px;
+            border-radius: 8px;
+            display: grid;
+            place-items: center;
+            color: #fff;
+            background: linear-gradient(135deg, var(--cyan), var(--brand));
+            box-shadow: 0 10px 24px rgba(255,45,85,.28);
+        }
+        .links {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            font-size: 14px;
+            font-weight: 700;
+            color: #34394a;
+        }
+        .links a { text-decoration: none; }
+        .hero {
+            background:
+                linear-gradient(135deg, rgba(20,21,31,.94), rgba(31,35,56,.88)),
+                url("https://images.unsplash.com/photo-1611162618071-b39a2ec055fb?auto=format&fit=crop&w=1800&q=80");
+            background-size: cover;
+            background-position: center;
+            color: #fff;
+        }
+        .hero-inner {
+            width: min(1120px, calc(100% - 32px));
+            margin: 0 auto;
+            padding: 78px 0 50px;
+            text-align: center;
+        }
+        h1 {
+            margin: 0 0 12px;
+            font-size: clamp(34px, 6vw, 64px);
+            line-height: 1.02;
+            letter-spacing: 0;
+        }
+        .subtitle {
+            max-width: 760px;
+            margin: 0 auto 30px;
+            color: rgba(255,255,255,.82);
+            font-size: clamp(16px, 2vw, 20px);
+            line-height: 1.6;
+        }
+        .tool {
+            max-width: 920px;
+            margin: 0 auto;
+            background: var(--panel);
+            border-radius: 8px;
+            padding: 14px;
+            box-shadow: var(--shadow);
+            display: grid;
+            grid-template-columns: 1fr auto auto;
+            gap: 10px;
+        }
+        .urlbox {
+            width: 100%;
+            min-height: 58px;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            padding: 0 18px;
+            color: var(--ink);
+            font-size: 16px;
+            outline: 0;
+        }
+        .urlbox:focus { border-color: var(--cyan); box-shadow: 0 0 0 4px rgba(18,215,208,.16); }
+        .btn {
+            min-height: 58px;
+            border: 0;
+            border-radius: 8px;
+            padding: 0 22px;
+            font-weight: 900;
+            font-size: 15px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            white-space: nowrap;
+        }
+        .btn svg { width: 19px; height: 19px; }
+        .btn-paste { background: #eef2f7; color: var(--ink); }
+        .btn-main { color: #fff; background: linear-gradient(135deg, var(--brand), #ef1f73); }
+        .btn-main[disabled] { opacity: .7; cursor: wait; }
+        .trust {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+            margin-top: 34px;
+            text-align: left;
+        }
+        .trust-item {
+            min-height: 108px;
+            background: rgba(255,255,255,.1);
+            border: 1px solid rgba(255,255,255,.18);
+            border-radius: 8px;
+            padding: 18px;
+        }
+        .trust-item strong { display: block; font-size: 18px; margin-bottom: 6px; }
+        .trust-item span { color: rgba(255,255,255,.76); line-height: 1.45; }
+        .wrap {
+            width: min(1120px, calc(100% - 32px));
+            margin: 0 auto;
+        }
+        .status {
+            display: none;
+            margin: 22px auto 0;
+            max-width: 920px;
+            color: #fff;
+            background: rgba(255,255,255,.12);
+            border: 1px solid rgba(255,255,255,.18);
+            border-radius: 8px;
+            padding: 14px 16px;
+            text-align: left;
+        }
+        .status.show { display: block; }
+        .results {
+            display: none;
+            padding: 36px 0 10px;
+        }
+        .results.show { display: block; }
+        .result-card {
+            display: grid;
+            grid-template-columns: 170px 1fr;
+            gap: 22px;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            padding: 18px;
+            box-shadow: 0 12px 34px rgba(22,30,55,.08);
+        }
+        .cover {
+            width: 100%;
+            aspect-ratio: 9 / 12;
+            object-fit: cover;
+            border-radius: 8px;
+            background: var(--soft);
+        }
+        .result-title { margin: 0 0 8px; font-size: 22px; line-height: 1.25; }
+        .author { display: flex; align-items: center; gap: 10px; color: var(--muted); margin-bottom: 18px; }
+        .author img { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; background: var(--soft); }
+        .download-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+        }
+        .download-link {
+            min-height: 50px;
+            border-radius: 8px;
+            color: #fff;
+            background: var(--green);
+            text-decoration: none;
+            font-weight: 900;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px;
+            text-align: center;
+            border: 0;
+            cursor: pointer;
+            width: 100%;
+        }
+        .download-link svg {
+            width: 20px;
+            height: 20px;
+            flex: 0 0 20px;
+        }
+        .download-link:nth-child(2) { background: var(--blue); }
+        .download-link:nth-child(3) { background: #475569; }
+        .download-link:nth-child(4) { background: #7c3aed; }
+        section { padding: 58px 0; }
+        .section-title {
+            margin: 0 0 12px;
+            font-size: clamp(26px, 4vw, 42px);
+            line-height: 1.12;
+            text-align: center;
+        }
+        .section-copy {
+            max-width: 820px;
+            margin: 0 auto 30px;
+            color: var(--muted);
+            text-align: center;
+            line-height: 1.75;
+            font-size: 17px;
+        }
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+        .feature {
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            padding: 22px;
+            background: #fff;
+        }
+        .feature svg { width: 34px; height: 34px; color: var(--brand); }
+        .feature h3 { margin: 14px 0 8px; font-size: 19px; }
+        .feature p { margin: 0; color: var(--muted); line-height: 1.65; }
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            counter-reset: step;
+        }
+        .step {
+            border-left: 4px solid var(--brand);
+            background: var(--soft);
+            border-radius: 8px;
+            padding: 22px;
+            counter-increment: step;
+        }
+        .step::before {
+            content: "Step " counter(step);
+            display: inline-block;
+            color: var(--brand);
+            font-weight: 900;
+            margin-bottom: 10px;
+        }
+        .step h3 { margin: 0 0 8px; }
+        .step p { margin: 0; color: var(--muted); line-height: 1.65; }
+        .content {
+            background: var(--soft);
+        }
+        .article {
+            columns: 2 320px;
+            column-gap: 42px;
+            color: #34394a;
+            line-height: 1.8;
+        }
+        .article h2, .article h3 {
+            color: var(--ink);
+            break-after: avoid;
+            margin-top: 0;
+        }
+        .faq {
+            display: grid;
+            gap: 10px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        details {
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            padding: 18px 20px;
+            background: #fff;
+        }
+        summary { cursor: pointer; font-weight: 900; }
+        details p { color: var(--muted); line-height: 1.7; margin: 12px 0 0; }
+        footer {
+            border-top: 1px solid var(--line);
+            padding: 28px 0;
+            color: var(--muted);
+            font-size: 14px;
+        }
+        .foot {
+            display: flex;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+        @media (max-width: 780px) {
+            .links { display: none; }
+            .hero-inner { padding-top: 52px; }
+            .tool { grid-template-columns: 1fr; }
+            .btn { width: 100%; }
+            .trust, .feature-grid, .steps { grid-template-columns: 1fr; }
+            .result-card { grid-template-columns: 1fr; }
+            .cover { max-height: 420px; }
+            .download-grid { grid-template-columns: 1fr; }
+            section { padding: 42px 0; }
+        }
+        @media (max-width: 560px) {
+            .nav {
+                width: min(100% - 22px, 1120px);
+                min-height: 58px;
+            }
+            .logo {
+                font-size: 18px;
+                gap: 8px;
+            }
+            .mark {
+                width: 32px;
+                height: 32px;
+            }
+            .hero-inner {
+                width: min(100% - 22px, 1120px);
+                padding: 42px 0 34px;
+            }
+            .subtitle {
+                font-size: 15px;
+                line-height: 1.55;
+            }
+            .trust-item {
+                min-height: auto;
+            }
+            .wrap {
+                width: min(100% - 22px, 1120px);
+            }
+            .result-card {
+                padding: 12px;
+                gap: 14px;
+            }
+            .cover {
+                width: min(100%, 320px);
+                margin: 0 auto;
+                aspect-ratio: 1 / 1;
+            }
+            .result-title {
+                font-size: 22px;
+                overflow-wrap: anywhere;
+            }
+            .download-link {
+                min-height: 56px;
+                font-size: 15px;
+                line-height: 1.25;
+                white-space: normal;
+            }
+            .article {
+                columns: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+<header class="topbar">
+    <nav class="nav" aria-label="Main navigation">
+        <a class="logo" href="/">
+            <span class="mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M14 4v9.1a4.1 4.1 0 1 1-4.1-4.1" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M14 4c1.1 2.6 2.8 4.1 5 4.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+            </span>
+            TikTok Downloader
+        </a>
+        <div class="links">
+            <a href="#how">How to Download</a>
+            <a href="#features">Features</a>
+            <a href="#faq">FAQ</a>
+        </div>
+    </nav>
+</header>
+
+<main>
+    <section class="hero">
+        <div class="hero-inner">
+            <h1>TikTok Video Downloader</h1>
+            <p class="subtitle">Download TikTok videos without watermark online. Paste any public TikTok link, process it in seconds, and save MP4, HD video, or MP3 audio on mobile and desktop.</p>
+            <form class="tool" id="downloadForm">
+                <input class="urlbox" id="videoUrl" type="url" placeholder="Paste TikTok video link here" autocomplete="off" required>
+                <button class="btn btn-paste" type="button" id="pasteBtn" title="Paste copied link">
+                    <svg viewBox="0 0 24 24" fill="none"><path d="M9 5h6M9 4.5A2.5 2.5 0 0 1 11.5 2h1A2.5 2.5 0 0 1 15 4.5V6H9V4.5Z" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M8 5H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                    Paste
+                </button>
+                <button class="btn btn-main" id="downloadBtn" type="submit">
+                    <svg viewBox="0 0 24 24" fill="none"><path d="M12 3v12m0 0 5-5m-5 5-5-5M5 21h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    Download
+                </button>
+            </form>
+            <div class="status" id="statusBox" role="status" aria-live="polite"></div>
+            <div class="trust">
+                <div class="trust-item"><strong>Unlimited</strong><span>Save public TikTok videos as often as you need with no app installation.</span></div>
+                <div class="trust-item"><strong>No Watermark</strong><span>Get clean MP4 links when a no-watermark source is available.</span></div>
+                <div class="trust-item"><strong>MP4 and MP3</strong><span>Download video in HD quality or save the audio track as MP3.</span></div>
+            </div>
+        </div>
+    </section>
+
+    <div class="wrap results" id="results"></div>
+
+    <section id="features">
+        <div class="wrap">
+            <h2 class="section-title">Fast TikTok Downloader Online</h2>
+            <p class="section-copy">This tool is built for quick downloads, clean results, and a simple mobile-first experience. No login, no extension, no complicated settings.</p>
+            <div class="feature-grid">
+                <article class="feature">
+                    <svg viewBox="0 0 24 24" fill="none"><path d="M13 2 4 14h7l-1 8 10-13h-7l0-7Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+                    <h3>Fast Processing</h3>
+                    <p>Paste the link, click download, and get available TikTok video formats within seconds.</p>
+                </article>
+                <article class="feature">
+                    <svg viewBox="0 0 24 24" fill="none"><path d="M8 7h8M8 12h8M8 17h5M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                    <h3>Works Everywhere</h3>
+                    <p>Use it from Chrome, Safari, Edge, Android, iPhone, Windows, Mac, or tablet browsers.</p>
+                </article>
+                <article class="feature">
+                    <svg viewBox="0 0 24 24" fill="none"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" stroke="currentColor" stroke-width="2"/><path d="m9 12 2 2 4-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    <h3>Privacy Friendly</h3>
+                    <p>No TikTok password is needed. The downloader only works with public video links.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="content" id="how">
+        <div class="wrap">
+            <h2 class="section-title">How to Download TikTok Videos</h2>
+            <p class="section-copy">Follow these three simple steps to save your favorite public TikTok videos for offline viewing.</p>
+            <div class="steps">
+                <article class="step"><h3>Copy Video Link</h3><p>Open TikTok, choose a public video, tap Share, then tap Copy Link.</p></article>
+                <article class="step"><h3>Paste the Link</h3><p>Return to this TikTok downloader and paste the copied URL into the input box.</p></article>
+                <article class="step"><h3>Save the File</h3><p>Click Download, choose MP4, HD, watermark, no-watermark, or MP3 when available.</p></article>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="wrap">
+            <h2 class="section-title">Download TikTok Videos Without Watermark</h2>
+            <div class="article">
+                <p>TikTok has emerged as one of the planet's most popular networking websites, with millions of users generating and posting enjoyable videos every day. Be it dance challenges, comedy videos, educational content, travel vlogs, cooking tutorials, or trending videos, TikTok has everything to entertain and inspire you.</p>
+                <p>A TikTok Downloader makes saving favorite videos easy. If you are looking for a TikTok Video Downloader, TikTok Video Downloader Without Watermark, TikTok MP4 Downloader, TikTok Video Saver, or TikTok Downloader Online, this tool can help you save public videos in just a few clicks.</p>
+                <h3>What Is a TikTok Downloader?</h3>
+                <p>A TikTok Downloader is an online application that enables users to get videos from TikTok on their gadgets with the help of a TikTok video link. Users may save TikTok videos, viral clips, educational content, comedy videos, travel videos, cooking tutorials, fitness videos, and trending content.</p>
+                <h3>How Does a TikTok Downloader Work?</h3>
+                <p>Open TikTok, select the video that you want to download, tap Share, and copy the video link. Paste the copied link into the downloader, click Download, then save the available video or audio file to your device.</p>
+                <h3>TikTok Video Downloader</h3>
+                <p>A TikTok Video Downloader allows users to download videos from TikTok for offline use. People save TikTok videos for offline viewing, tutorials, educational clips, content ideas, and memorable personal collections.</p>
+                <h3>TikTok Downloader Without Watermark</h3>
+                <p>The search for a TikTok Downloader Without Watermark is common because clean videos offer a clearer viewing experience, look more professional, and are easier to archive in a personal library.</p>
+                <h3>TikTok MP4 Downloader</h3>
+                <p>A TikTok MP4 Downloader enables users to download TikTok videos onto computers, phones, and tablets. MP4 offers high compatibility, easy sharing, small file sizes, excellent video quality, and support on most modern devices.</p>
+                <h3>Why Use a TikTok Downloader?</h3>
+                <p>Users choose TikTok downloaders for offline viewing, content inspiration, learning purposes, convenience, and quick downloads. Saved videos can be useful for travel inspiration, cooking recipes, fitness routines, educational lessons, business ideas, fashion inspiration, DIY projects, and motivational content.</p>
+                <h3>TikTok Downloader Online</h3>
+                <p>An online TikTok Downloader runs directly inside your browser. There is no installation required, processing is fast, the design is mobile friendly, and the tool works on desktop browsers including Windows and Mac.</p>
+                <h3>Is TikTok Downloader Safe?</h3>
+                <p>A good TikTok Downloader does not ask for your TikTok password, does not request unnecessary permissions, supports public video links, and avoids suspicious downloads. Never share personal account details on unknown websites.</p>
+                <h3>Can You Legally Download TikTok Video?</h3>
+                <p>Download TikTok material responsibly. Save your own material, save publicly posted content for personal viewing where allowed, respect creator copyrights, ask permission before reposting, and give credit whenever possible.</p>
+                <h3>Final Thoughts</h3>
+                <p>A TikTok Downloader is an easy and practical application to download TikTok videos. Use TikTok download tools in a responsible and ethical manner while respecting creators, privacy, and platform rules.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="content" id="faq">
+        <div class="wrap">
+            <h2 class="section-title">Frequently Asked Questions</h2>
+            <div class="faq">
+                <details open><summary>What is a TikTok Downloader?</summary><p>It is an online tool that helps users download a TikTok video by pasting a public video link.</p></details>
+                <details><summary>Can I download TikTok videos without watermark?</summary><p>Yes, when the no-watermark source is available for a public video, the tool displays a clean MP4 download button.</p></details>
+                <details><summary>Do I need to install software?</summary><p>No. The downloader runs in your browser and does not require an app, extension, or TikTok login.</p></details>
+                <details><summary>Does it work on iPhone and Android?</summary><p>Yes. It is responsive and works on mobile, tablet, laptop, and desktop browsers.</p></details>
+                <details><summary>Can it download private TikTok videos?</summary><p>No. Private videos and restricted content are not supported. Only public links can be processed.</p></details>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="wrap foot">
+        <span>Copyright 2026 TikTokDownloader.com.in</span>
+        <span>Not affiliated with TikTok, Douyin, ByteDance, or any related company.</span>
+    </div>
+</footer>
+
+<script>
+const form = document.getElementById('downloadForm');
+const input = document.getElementById('videoUrl');
+const pasteBtn = document.getElementById('pasteBtn');
+const downloadBtn = document.getElementById('downloadBtn');
+const statusBox = document.getElementById('statusBox');
+const results = document.getElementById('results');
+
+function icon(type) {
+    return type === 'audio'
+        ? '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 18V5l11-2v13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6" cy="18" r="3" stroke="currentColor" stroke-width="2"/><circle cx="17" cy="16" r="3" stroke="currentColor" stroke-width="2"/></svg>'
+        : '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M5 21h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+}
+
+function setStatus(message, show = true) {
+    statusBox.textContent = message;
+    statusBox.classList.toggle('show', show);
+}
+
+function escapeHtml(value) {
+    return String(value).replace(/[&<>"']/g, char => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#039;'
+    }[char]));
+}
+
+function directDownloadUrl(url, type, title) {
+    const params = new URLSearchParams({
+        url,
+        type: type || 'video',
+        title: title || 'tiktok-video'
+    });
+    return `/api/file?${params.toString()}`;
+}
+
+function safeDownloadName(title, type) {
+    const extension = type === 'audio' ? 'mp3' : type === 'image' ? 'jpg' : 'mp4';
+    const base = String(title || 'tiktok-video')
+        .replace(/[^\w\s-]/g, '')
+        .trim()
+        .replace(/\s+/g, '-')
+        .slice(0, 70) || 'tiktok-video';
+    return `${base}.${extension}`;
+}
+
+async function startDirectDownload(event) {
+    const link = event.target.closest('[data-direct-download]');
+    if (!link) {
+        return;
+    }
+    event.preventDefault();
+
+    const previous = link.innerHTML;
+    link.style.pointerEvents = 'none';
+    link.innerHTML = 'Starting download...';
+    setStatus('Download is starting. Please wait...');
+
+    try {
+        const response = await fetch(link.href);
+        if (!response.ok) {
+            const text = await response.text();
+            throw new Error(text || 'Download failed. Please try again.');
+        }
+
+        const blob = await response.blob();
+        const objectUrl = URL.createObjectURL(blob);
+        const helper = document.createElement('a');
+        helper.href = objectUrl;
+        helper.download = safeDownloadName(link.dataset.title, link.dataset.type);
+        document.body.appendChild(helper);
+        helper.click();
+        helper.remove();
+        URL.revokeObjectURL(objectUrl);
+        setStatus('Download started. Check your browser downloads.');
+    } catch (error) {
+        setStatus(error.message || 'Download failed. Please try again.');
+    } finally {
+        link.innerHTML = previous;
+        link.style.pointerEvents = '';
+    }
+}
+
+async function pasteFromClipboard() {
+    if (!navigator.clipboard) {
+        setStatus('Clipboard access is not available in this browser. Paste the link manually.');
+        return;
+    }
+    try {
+        input.value = await navigator.clipboard.readText();
+        input.focus();
+        setStatus('Link pasted. Click Download to continue.');
+    } catch (error) {
+        setStatus('Please allow clipboard permission or paste the link manually.');
+    }
+}
+
+function renderResult(data) {
+    const downloads = (data.downloads || []).map(item => (
+        `<a class="download-link" href="${escapeHtml(directDownloadUrl(item.url, item.type, data.title))}" rel="nofollow" data-direct-download data-type="${escapeHtml(item.type)}" data-title="${escapeHtml(data.title || 'tiktok-video')}">${icon(item.type)} ${escapeHtml(item.label)}</a>`
+    )).join('');
+    const imageLinks = (data.images || []).slice(0, 8).map((url, index) => (
+        `<a class="download-link" href="${escapeHtml(directDownloadUrl(url, 'image', `${data.title || 'tiktok-photo'}-${index + 1}`))}" rel="nofollow" data-direct-download data-type="image" data-title="${escapeHtml(`${data.title || 'tiktok-photo'}-${index + 1}`)}">Download Photo ${index + 1}</a>`
+    )).join('');
+    results.innerHTML = `
+        <div class="result-card">
+            <img class="cover" src="${escapeHtml(data.cover || '')}" alt="TikTok video cover" loading="lazy">
+            <div>
+                <h2 class="result-title">${escapeHtml(data.title || 'TikTok video is ready')}</h2>
+                <div class="author">
+                    ${data.author && data.author.avatar ? `<img src="${escapeHtml(data.author.avatar)}" alt="">` : ''}
+                    <span>${escapeHtml((data.author && data.author.name) || 'TikTok creator')}</span>
+                </div>
+                <div class="download-grid">${downloads || imageLinks || '<p>No download links found for this video.</p>'}${downloads && imageLinks ? imageLinks : ''}</div>
+            </div>
+        </div>
+    `;
+    results.classList.add('show');
+    results.scrollIntoView({behavior: 'smooth', block: 'start'});
+}
+
+pasteBtn.addEventListener('click', pasteFromClipboard);
+results.addEventListener('click', startDirectDownload);
+
+form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const url = input.value.trim();
+    if (!url) {
+        setStatus('Paste a TikTok video link first.');
+        input.focus();
+        return;
+    }
+    results.classList.remove('show');
+    downloadBtn.disabled = true;
+    downloadBtn.textContent = 'Please wait...';
+    setStatus('Fetching video links. This usually takes a few seconds.');
+    try {
+        const response = await fetch('/api/download', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({url})
+        });
+        const data = await response.json();
+        if (!response.ok || !data.ok) {
+            throw new Error(data.message || 'Could not process this TikTok link.');
+        }
+        setStatus('Done. Choose your preferred download option.');
+        renderResult(data);
+    } catch (error) {
+        setStatus(error.message || 'Something went wrong. Please try another public TikTok link.');
+    } finally {
+        downloadBtn.disabled = false;
+        downloadBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none"><path d="M12 3v12m0 0 5-5m-5 5-5-5M5 21h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Download';
+    }
+});
+</script>
+</body>
+</html>
+

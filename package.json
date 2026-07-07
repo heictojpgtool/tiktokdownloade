@@ -1,0 +1,17 @@
+{
+  "name": "tiktokdownloader-com-in",
+  "version": "1.0.0",
+  "description": "TikTok video downloader homepage and Node.js API for tiktokdownloader.com.in",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "build": "node -e \"console.log('No build step needed. This Express app is ready to run with npm start.')\""
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}
